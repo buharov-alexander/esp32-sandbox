@@ -1,33 +1,46 @@
 {
   "version": 1,
-  "author": "ESP32-S3 Robot",
+  "author": "Xiaozhi ESP32-S3 Clean Layout",
   "editor": "wokwi",
   "parts": [
     {
       "type": "board-esp32-s3-devkitc-1",
       "id": "esp",
-      "top": 73.67,
-      "left": -55.52,
-      "rotate": 90,
+      "top": 0,
+      "left": 0,
+      "attrs": { "flashSize": "16", "psramSize": "8" }
+    },
+    {
+      "type": "wokwi-microphone",
+      "id": "mic",
+      "top": 48.91,
+      "left": -224.68,
+      "rotate": 270,
       "attrs": {}
     },
-    { "type": "wokwi-ili9341", "id": "tft", "top": -354.4, "left": -326.7, "attrs": {} }
+    {
+      "type": "wokwi-buzzer",
+      "id": "amp_audio",
+      "top": 110.7,
+      "left": -242.7,
+      "rotate": 270,
+      "attrs": { "volume": "0.1" }
+    },
+    { "type": "wokwi-ili9341", "id": "lcd", "top": -52.7, "left": 318, "rotate": 90, "attrs": {} }
   ],
   "connections": [
-    [ "esp:TX", "$serialMonitor:RX", "", [] ],
-    [ "esp:RX", "$serialMonitor:TX", "", [] ],
-    [ "tft:GND", "esp:GND.1", "black", [ "v220.8", "h163.2" ] ],
-    [ "tft:VCC", "esp:5V", "red", [ "v211.2", "h182.4" ] ],
-    [ "tft:CS", "esp:15", "yellow", [ "v201.6", "h288" ] ],
-    [ "tft:SCK", "esp:12", "blue", [ "v163.2", "h153.59" ] ],
-    [ "tft:MOSI", "esp:11", "purple", [ "v172.8", "h172.79" ] ],
-    [ "tft:D/C", "esp:5", "orange", [ "v182.4", "h297.6" ] ],
-    [ "tft:LED", "esp:6", "green", [ "v153.6", "h259.19" ] ],
-    [ "tft:SCL", "esp:8", "blue", [] ],
-    [ "tft:SDA", "esp:10", "gold", [] ],
-    [ "tft:RST", "esp:4", "pink", [ "v192", "h316.8" ] ],
-    [ "tft:MISO", "esp:13", "green", [ "v144", "h124.79" ] ]
+    [ "esp:6", "mic:1", "yellow", [ "h-90", "v-0.18", "h-78.28" ] ],
+    [ "esp:GND.1", "mic:2", "black", [ "h-120.28", "v80" ] ],
+    [ "esp:3V3.1", "lcd:VCC", "red", [ "h-35", "v-95", "h279.52", "v114.02" ] ],
+    [ "esp:GND.2", "lcd:GND", "black", [ "h45", "v38.22", "h132.37" ] ],
+    [ "esp:41", "lcd:CS", "orange", [ "h60", "v-9.78", "h117.37" ] ],
+    [ "esp:45", "lcd:RST", "purple", [ "h75", "v-76.98", "h102.37" ] ],
+    [ "esp:40", "lcd:D/C", "cyan", [ "h90", "v-0.18", "h87.37" ] ],
+    [ "esp:47", "lcd:MOSI", "green", [ "h105", "v-76.98", "h72.37" ] ],
+    [ "esp:21", "lcd:SCK", "blue", [ "h120", "v-76.98", "h57.37" ] ],
+    [ "esp:42", "lcd:LED", "gold", [ "h52.57", "v47.82", "h124.8" ] ],
+    [ "esp:7", "amp_audio:1", "yellow", [ "h-60", "v-0.18", "h-98.68", "v76.8" ] ],
+    [ "esp:GND.1", "amp_audio:2", "black", [ "h-75", "v-0.18", "h-74.08", "v-77.2" ] ]
   ],
-  "serialMonitor": { "convertEol": true, "display": "always" },
   "dependencies": {}
 }
